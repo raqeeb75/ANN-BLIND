@@ -1,0 +1,40 @@
+# Build and Generated Files
+*.iml
+.gradle
+/build
+/app/build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Local Configuration and Secrets
+/local.properties
+local.properties
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+secring.gpg
+
+# Android Studio / IntelliJ IDE
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetDropDown.xml
+.idea/deploymentTargetSelector.xml
+.idea/deviceManager.xml
+.idea/deviceStreaming.xml
+
+# OS Generated
+.DS_Store
+Thumbs.db
+
+# Output Artifacts
+*.apk
+*.aar
+*.aab

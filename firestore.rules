@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // User profiles: users can read any profile (to display names), but can only write their own
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+
+      // Call history subcollection
+      match /call_history/{historyId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Assistance requests: authenticated users can create requests, participants can read and update
+    match /assistance_requests/{requestId} {
+      allow create: if request.auth != null;
+      allow read, update: if request.auth != null &&
+        (resource.data.callerId == request.auth.uid || resource.data.assignedVolunteerId == request.auth.uid);
+
+      // WebRTC Candidate subcollections
+      match /callerCandidates/{candidateId} {
+        allow read, write: if request.auth != null;
+      }
+      match /volunteerCandidates/{candidateId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+  }
+}
